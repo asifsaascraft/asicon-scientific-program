@@ -24,15 +24,15 @@ const sendEmailWithTemplate = async ({ to, name, templateKey, mergeInfo }) => {
 
       from: {
         address: process.env.ZEPTO_FROM,
-        name: "ABSICON 2026",
+        name: "AROICON 2026",
       },
 
-      reply_to: [
-        {
-          address: process.env.ZEPTO_REPLY_TO,
-          name: "ABSICON 2026 Support",
-        },
-      ],
+      // reply_to: [
+      //   {
+      //     address: process.env.ZEPTO_REPLY_TO,
+      //     name: "ABSICON 2026 Support",
+      //   },
+      // ],
 
       to: [
         {
@@ -53,3 +53,5 @@ const sendEmailWithTemplate = async ({ to, name, templateKey, mergeInfo }) => {
 };
 
 export default sendEmailWithTemplate;
+
+

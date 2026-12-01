@@ -25,23 +25,4 @@ export const examples = {
       password: "123456",
     },
   },
-
-  FacultyRequest: {
-    value: {
-      name: "Dr John",
-      email: "john@gmail.com",
-      mobile: "9876543210",
-
-      details: [
-        {
-          date: "12 Aug 2026",
-          time: "10:00 AM",
-          hallName: "Hall A",
-          role: "Speaker",
-          session: "NodeJS",
-          topic: "Swagger API",
-        },
-      ],
-    },
-  },
 };

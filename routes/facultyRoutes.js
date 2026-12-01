@@ -1,7 +1,9 @@
+
 import express from "express";
+
 import {
   createFaculty,
-  getAllFaculties,
+  getAllFaculty,
   getFacultyById,
   updateFaculty,
   deleteFaculty,
@@ -11,22 +13,30 @@ import {
 
 const router = express.Router();
 
+// ==========================
+// Faculty CRUD Routes
+// ==========================
+
+// Create Faculty
 router.post("/", createFaculty);
 
+// Get All Faculty
+router.get("/", getAllFaculty);
 
-router.get("/", getAllFaculties);
+// Send Bulk Faculty Emails
+// No IDs or request body required
+router.post("/send-bulk-email", sendBulkFacultyEmails);
 
+// Get Faculty By ID
 router.get("/:id", getFacultyById);
 
-
+// Update Faculty
 router.put("/:id", updateFaculty);
 
-
+// Delete Faculty
 router.delete("/:id", deleteFaculty);
 
+// Send Single Faculty Email
 router.post("/:id/send-email", sendSingleFacultyEmail);
-
-
-router.post("/send-bulk-email", sendBulkFacultyEmails);
 
 export default router;

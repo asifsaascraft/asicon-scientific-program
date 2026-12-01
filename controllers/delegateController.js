@@ -1,24 +1,36 @@
 import Delegate from "../models/Delegate.js";
 import sendEmailWithTemplate from "../utils/sendEmail.js";
 
+
+
+
 // ==========================
 // Create Delegate
 // ==========================
 export const createDelegate = async (req, res) => {
   try {
-    const { name, email, title } = req.body;
+    const { name, email, mobile, regNum, category } = req.body;
 
-    if (!name || !email || !title) {
+    if (!name) {
       return res.status(400).json({
         success: false,
-        message: "Name, email and title are required",
+        message: "Name is required",
+      });
+    }
+
+    if (!regNum) {
+      return res.status(400).json({
+        success: false,
+        message: "Registration number is required",
       });
     }
 
     const delegate = await Delegate.create({
       name,
       email,
-      title,
+      mobile,
+      regNum,
+      category,
     });
 
     res.status(201).json({
@@ -85,7 +97,7 @@ export const getDelegateById = async (req, res) => {
 // ==========================
 export const updateDelegate = async (req, res) => {
   try {
-    const { name, email, title } = req.body;
+    const { name, email, mobile, regNum, category } = req.body;
 
     const delegate = await Delegate.findById(req.params.id);
 
@@ -98,7 +110,9 @@ export const updateDelegate = async (req, res) => {
 
     if (name !== undefined) delegate.name = name;
     if (email !== undefined) delegate.email = email;
-    if (title !== undefined) delegate.title = title;
+    if (mobile !== undefined) delegate.mobile = mobile;
+    if (regNum !== undefined) delegate.regNum = regNum;
+    if (category !== undefined) delegate.category = category;
 
     await delegate.save();
 
@@ -143,9 +157,9 @@ export const deleteDelegate = async (req, res) => {
   }
 };
 
-// ==========================
+// ======================================================
 // Send Email to Single Delegate
-// ==========================
+// ======================================================
 export const sendSingleDelegateEmail = async (req, res) => {
   try {
     const { id } = req.params;
@@ -159,34 +173,51 @@ export const sendSingleDelegateEmail = async (req, res) => {
       });
     }
 
+    // Check email
+    if (!delegate.email) {
+      return res.status(400).json({
+        success: false,
+        message: "Delegate email is missing",
+      });
+    }
+
+    // Send email
     await sendEmailWithTemplate({
       to: delegate.email,
       name: delegate.name,
+
       templateKey:
-        "2518b.554b0da719bc314.k1.89667180-7fb0-11f1-83a3-d2cf08f4ca8c.19f61dae098",
+        "2518b.554b0da719bc314.k1.88eb52b0-de66-11f1-a5dc-62df313bf14d.1a1ce8d735b",
+
       mergeInfo: {
         delegate_name: delegate.name,
-        abstract_title: delegate.title,
+        delegate_email: delegate.email,
       },
     });
 
     res.status(200).json({
       success: true,
       message: "Email sent successfully.",
+      data: {
+        delegateName: delegate.name,
+        email: delegate.email,
+      },
     });
   } catch (error) {
-    console.log(error);
+    console.error(error);
 
     res.status(500).json({
       success: false,
-      message: error.message,
+      message:
+        error?.error?.message || error?.message || "Failed to send email.",
+      error,
     });
   }
 };
 
-// ==========================
+// ======================================================
 // Send Email to All Delegates
-// ==========================
+// ======================================================
 export const sendBulkDelegateEmails = async (req, res) => {
   try {
     const delegates = await Delegate.find();
@@ -200,18 +231,32 @@ export const sendBulkDelegateEmails = async (req, res) => {
 
     let successCount = 0;
     let failedCount = 0;
+
     const failedEmails = [];
 
+    // Send email one by one
     for (const delegate of delegates) {
       try {
+        // ============================================
+        // Validate email
+        // ============================================
+        if (!delegate.email) {
+          throw new Error("Delegate email is missing");
+        }
+
+        // ============================================
+        // Send Email
+        // ============================================
         await sendEmailWithTemplate({
           to: delegate.email,
           name: delegate.name,
+
           templateKey:
-            "2518b.554b0da719bc314.k1.89667180-7fb0-11f1-83a3-d2cf08f4ca8c.19f61dae098",
+            "2518b.554b0da719bc314.k1.88eb52b0-de66-11f1-a5dc-62df313bf14d.1a1ce8d735b",
+
           mergeInfo: {
             delegate_name: delegate.name,
-            abstract_title: delegate.title,
+            delegate_email: delegate.email,
           },
         });
 
@@ -220,9 +265,16 @@ export const sendBulkDelegateEmails = async (req, res) => {
         failedCount++;
 
         failedEmails.push({
+          delegateId: delegate._id,
+          name: delegate.name,
           email: delegate.email,
-          error: err.message,
+          error: err?.error?.message || err?.message || "Unknown error",
         });
+
+        console.error(
+          `Failed to send email to ${delegate.email}:`,
+          err?.error?.message || err?.message,
+        );
       }
     }
 
@@ -235,11 +287,13 @@ export const sendBulkDelegateEmails = async (req, res) => {
       failedEmails,
     });
   } catch (error) {
-    console.log(error);
+    console.error(error);
 
     res.status(500).json({
       success: false,
-      message: error.message,
+      message:
+        error?.error?.message || error?.message || "Failed to send email.",
+      error,
     });
   }
 };

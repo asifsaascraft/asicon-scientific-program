@@ -8,14 +8,19 @@ const DelegateSchema = new mongoose.Schema(
     },
     email: {
       type: String,
-      required: [true, "Email is required"],
       lowercase: true,
       trim: true,
     },
-    title: {
+    mobile: {
       type: String,
-      required: [true, "Title is required"],
-    }
+    },
+    regNum: {
+      type: String,
+      required: [true, "Registration number is required"],
+    },
+    category: {
+      type: String,
+    },
   },
   { timestamps: true },
 );

@@ -14,7 +14,18 @@ import swaggerSpec from "./docs/swagger.js";
 import authRoutes from "./routes/authRoutes.js";
 import facultyRoutes from "./routes/facultyRoutes.js";
 import delegateRoutes from "./routes/delegateRoutes.js";
-
+import doctorRoutes from "./routes/doctorRoutes.js";
+import memberRoutes from "./routes/memberRoutes.js";
+import speakerRoutes from "./routes/speakerRoutes.js";
+import panelRoutes from "./routes/panelRoutes.js";
+import dataRoutes from "./routes/dataRoutes.js";
+import delegateDataRoutes from "./routes/delegateDataRoutes.js";
+import mailRoutes from "./routes/mailRoutes.js";
+import certificateDataRoutes from "./routes/certificateDataRoutes.js";
+import registrationRoutes from "./routes/registrationRoutes.js";
+import posterRoutes from "./routes/posterRoutes.js";
+import oralRoutes from "./routes/oralRoutes.js";
+import hotelRoutes from "./routes/hotelRoutes.js";
 
 await connectDB();
 
@@ -60,11 +71,21 @@ app.get("/", (req, res) => {
 app.use("/api/users", authRoutes);
 app.use("/api/faculties", facultyRoutes);
 app.use("/api/delegates", delegateRoutes);
+app.use("/api/doctors", doctorRoutes);
+app.use("/api/members", memberRoutes);
+app.use("/api/speakers", speakerRoutes);
+app.use("/api/panels", panelRoutes);
+app.use("/api/datas", dataRoutes);
+app.use("/api/delegate-data", delegateDataRoutes);
+app.use("/api/mails", mailRoutes);
+app.use("/api/certificate", certificateDataRoutes);
+app.use("/api/registrations", registrationRoutes);
+app.use("/api/posters", posterRoutes);
+app.use("/api/orals", oralRoutes);
+app.use("/api/hotels", hotelRoutes);
 
 // =======================
 // Start server
 // =======================
-
-
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, "0.0.0.0", () => console.log(`Server running on port ${PORT}`));
