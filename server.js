@@ -26,6 +26,7 @@ import registrationRoutes from "./routes/registrationRoutes.js";
 import posterRoutes from "./routes/posterRoutes.js";
 import oralRoutes from "./routes/oralRoutes.js";
 import hotelRoutes from "./routes/hotelRoutes.js";
+import presenterDataRoutes from "./routes/presenterDataRoutes.js";
 
 await connectDB();
 
@@ -83,6 +84,7 @@ app.use("/api/registrations", registrationRoutes);
 app.use("/api/posters", posterRoutes);
 app.use("/api/orals", oralRoutes);
 app.use("/api/hotels", hotelRoutes);
+app.use("/api/presenter-data", presenterDataRoutes);
 
 // =======================
 // Start server
